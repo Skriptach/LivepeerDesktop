@@ -39,4 +39,4 @@ dist
 tmp
 
 # VS Code IDE configs
-.vscode
+config.bat

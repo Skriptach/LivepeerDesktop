@@ -13,11 +13,11 @@
     "dist-main": "env-cmd ./.prod.env node -r babel-register ./node_modules/webpack/bin/webpack --config ./config/webpack.config.electron.js --progress --profile --colors --display-error-details",
     "dist-renderer": "env-cmd ./.prod.env node -r babel-register ./node_modules/webpack/bin/webpack --config ./config/webpack.config.prod.js --progress --profile --colors --display-error-details",
     "dist": "npm run dist-main && npm run dist-renderer",
-    "start": "npm run dist && env-cmd ./.prod.env electron ./main",
-    "start-hot": "env-cmd ./.dev.env electron -r babel-register -r babel-polyfill ./main.dev",
-    "start-hot-debug": "env-cmd ./.dev.env electron --inspect-brk=5858 -r babel-register -r babel-polyfill ./main.dev",
+    "start": "node init && npm run dist && env-cmd ./.prod.env electron ./main",
+    "start-hot": "node init && env-cmd ./.dev.env electron -r babel-register -r babel-polyfill ./main.dev",
+    "start-hot-debug": "node init && env-cmd ./.dev.env electron --inspect-brk=5858 -r babel-register -r babel-polyfill ./main.dev",
     "hot-server": "env-cmd ./.dev.env node -r babel-register server.dev.js",
-    "dev": "concurrently --kill-others \"npm run hot-server\" \"npm run start-hot\"",
+    "dev": "node init && concurrently --kill-others \"npm run hot-server\" \"npm run start-hot\"",
     "debug": "concurrently --kill-others \"npm run hot-server\" \"npm run start-hot-debug\"",
     "release": "npm run dist && npm run package-all",
     "package-all": "build -mwl",
@@ -123,6 +123,7 @@
     "electron-builder": "^20.26.1",
     "electron-log": "^2.2.16",
     "events": "^3.0.0",
+    "ffmpeg-static": "^2.3.0",
     "mailgun-js": "^0.20.0",
     "mobx": "^5.0.3",
     "mobx-react": "^5.2.3",
@@ -136,6 +137,7 @@
     "rimraf": "^2.6.2",
     "shelljs": "^0.8.2",
     "source-map-support": "^0.5.6",
+    "ws": "^6.1.0",
     "xmlhttprequest": "^1.8.0"
   }
 }
